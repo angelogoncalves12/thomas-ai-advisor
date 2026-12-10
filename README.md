@@ -35,17 +35,30 @@ Aplicação desktop em Python que combina interface gráfica moderna (**CustomTk
 
 ```text
 thomas-ai-advisor/
-├── .env                         # Variáveis de ambiente (Chave da API Groq)
-├── requirements.txt             # Dependências do projeto
-├── aplication.py                # Ponto de entrada e interface CustomTkinter
-├── README.md                    # Documentação do projeto
-└── data/                        # Base de dados financeira local
-    ├── investidorprofile.json
-    ├── perfil_investidor.json
-    ├── produtos_financeiros.json
-    ├── transacoes.csv
-    └── historico_atendimento.csv
-
+├── .env                             # Variáveis de ambiente (Chave da API Groq)
+├── README.md                        # Documentação principal do projeto
+├── assets/                          # Materiais de apoio e roteiro do laboratório
+│   ├── README.md
+│   └── RoteiroLab.md
+├── data/                            # Base de dados financeira local
+│   ├── historico_atendimento.csv
+│   ├── investidorprofile.json
+│   ├── perfil_investidor.json
+│   ├── produtos_financeiros.json
+│   └── transacoes.csv
+├── docs/                            # Documentação técnica e arquitetura do agente
+│   ├── 01-documentacao-agente.md
+│   ├── 02-base-conhecimento.md
+│   ├── 03-prompts.md
+│   ├── 04-metricas.md
+│   └── 05-pitch.md
+├── examples/                        # Exemplos de referência e templates
+│   ├── README.md
+│   └── base.md
+└── src/                             # Código-fonte e dependências da aplicação
+    ├── README.md
+    ├── aplication.py                # Ponto de entrada e interface CustomTkinter
+    └── requirements.txt             # Dependências do projeto
 ```
 
 ---
