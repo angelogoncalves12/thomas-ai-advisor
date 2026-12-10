@@ -1,99 +1,111 @@
-# 🤖 Thomas - Assistente Financeiro IA
 
-O **Thomas** é uma aplicação desktop desenvolvida em Python com interface gráfica intuitiva em CustomTkinter e integração com o modelo de inteligência artificial da Groq (compatível com a API OpenAI). O objetivo do Thomas é atuar como um conselheiro financeiro pessoal descontraído, auxiliando o usuário na organização de investimentos, quitação de dívidas e análise de transações financeiras locais.
+# 🤖 Thomas AI Advisor
+
+![Python](https://img.shields.io/badge/Python-3.10+-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
+![CustomTkinter](https://img.shields.io/badge/UI-CustomTkinter-1f6aa5?style=for-the-badge)
+![Groq](https://img.shields.io/badge/AI-Groq_API-F55036?style=for-the-badge)
+![Pandas](https://img.shields.io/badge/Data-Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+
+Aplicação desktop em Python que combina interface gráfica moderna (**CustomTkinter**) e inteligência artificial (**Groq API**) para atuar como um conselheiro financeiro pessoal. O sistema cruza dados locais de perfil e transações para auxiliar na organização de investimentos, planejamento de quitação de dívidas e análise de gastos.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## ✨ Funcionalidades Principais
 
-* **Python 3.10+** — Linguagem principal do projeto.
-* **CustomTkinter** — Interface gráfica desktop moderna com suporte a modo escuro e controle de zoom.
-* **Pandas** — Leitura e manipulação da base de dados financeira em CSV.
-* **python-dotenv** — Gerenciamento seguro das variáveis de ambiente.
-* **OpenAI SDK** — Cliente de comunicação direcionado à API compatível da **Groq**.
+- **Processamento Assíncrono (`Threading`):** Chamadas à API da Groq rodam em segundo plano, mantendo a interface fluida e responsiva durante a geração de respostas.
+- **Análise de Dados Locais:** Consulta rápida ao perfil do investidor (JSON) e ao histórico tabular de movimentações (CSV) diretamente pelo menu lateral (*Ver Perfil* e *Transações*).
+- **Acessibilidade e Leitura:** Controle dinâmico de zoom (`A+` / `A-`) e sanitização automática de Markdown complexo para renderização limpa no chat.
+- **Privacidade por Design:** Nenhuma informação bancária sensível (senhas, cartões ou chaves PIX) é solicitada ou armazenada, e as credenciais ficam isoladas via `.env`.
+
+---
+
+## 🛠️ Stack & Arquitetura
+
+| Camada | Tecnologia | Papel no Projeto |
+| :--- | :--- | :--- |
+| **Linguagem** | Python 3.10+ | Lógica principal e concorrência |
+| **Interface (GUI)** | CustomTkinter | Janela desktop, tema escuro e controles de visualização |
+| **Inteligência Artificial** | OpenAI SDK + Groq | Comunicação com o modelo `openai/gpt-oss-120b` |
+| **Manipulação de Dados** | Pandas & JSON | Leitura e estruturação das bases financeiras locais |
+| **Segurança** | python-dotenv | Carregamento local da `GROQ_API_KEY` |
 
 ---
 
 ## 📂 Estrutura do Projeto
 
 ```text
-DADOS DA IA FINANCEIRA/
-├── .env                     # Variáveis de ambiente (Chave de API)
-├── requirements.txt         # Dependências do projeto
-├── aplication.py            # Código-fonte principal da aplicação
-├── README.md                # Documentação de instalação e uso
-└── data/                    # Base de dados local da IA
+thomas-ai-advisor/
+├── .env                         # Variáveis de ambiente (Chave da API Groq)
+├── requirements.txt             # Dependências do projeto
+├── aplication.py                # Ponto de entrada e interface CustomTkinter
+├── README.md                    # Documentação do projeto
+└── data/                        # Base de dados financeira local
     ├── investidorprofile.json
     ├── perfil_investidor.json
     ├── produtos_financeiros.json
     ├── transacoes.csv
     └── historico_atendimento.csv
+
 ```
 
-🚀 Como Rodar o Projeto
+---
 
-Siga os passos abaixo para configurar o ambiente e executar o Thomas na sua máquina:
-1. Pré-requisitos
+## 🚀 Instalação e Execução
 
-    Ter o Python 3.10 ou superior instalado (Download Python).
+### Pré-requisitos
 
-    Obter uma chave de API gratuita na Groq Cloud Console.
+* **Python 3.10** ou superior instalado.
+* Uma chave de API gratuita gerada na **Groq Cloud Console**.
 
-2. Passo a Passo de Instalação
-Passo 1: Clonar o Repositório
-Bash
+### Passo a Passo
 
-git clone [https://github.com/seu-usuario/thomas-ia.git](https://github.com/angelogoncalves12/DIOLabIA cd src
+1. **Clone o repositório:**
+```bash
+git clone https://github.com/angelogoncalves12/thomas-ai-advisor.git
+cd thomas-ai-advisor
 
-Passo 2: Criar e Ativar um Ambiente Virtual (Opcional, mas recomendado)
+```
 
-    No Linux / macOS:
-    Bash
 
-    python3 -m venv venv
-    source venv/bin/activate
+2. **Crie e ative um ambiente virtual:**
+* **Linux / macOS:**
+```bash
+python3 -m venv venv
+source venv/bin/activate
 
-    No Windows (PowerShell):
-    PowerShell
+```
 
-    python -m venv venv
-    .\venv\Scripts\Activate.ps1
 
-Passo 3: Instalar as Dependências
-Bash
+* **Windows (PowerShell):**
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
 
+```
+
+
+
+
+3. **Instale as dependências:**
+```bash
 pip install -r requirements.txt
 
-3. Configuração do Arquivo .env
-
-Na raiz do projeto, crie um arquivo chamado .env e adicione a sua chave da Groq:
-
 ```
+
+
+4. **Configure o arquivo `.env` na raiz do projeto:**
+```env
 GROQ_API_KEY=sua_chave_groq_aqui
 GROQ_MODEL=openai/gpt-oss-120b
+
 ```
 
-    ⚠️ Atenção: O programa não iniciará caso a variável GROQ_API_KEY não esteja presente no .env.
 
-4. Executar a Aplicação
+> ⚠️ **Nota:** A aplicação exige a variável `GROQ_API_KEY` configurada no `.env` para inicializar. Certifique-se de manter o `.env` no `.gitignore`.
 
-Com o ambiente configurado, execute o arquivo principal:
-Bash
 
+5. **Execute a aplicação:**
+```bash
 python aplication.py
 
-🖥️ Funcionalidades da Interface
-
-    Chat Assíncrono (Threading): A interface não trava enquanto o Thomas está processando e gerando a resposta.
-
-    Controle de Zoom (A+ / A-): Botões laterais no menu para ajustar dinamicamente o tamanho da fonte do chat conforme a necessidade.
-
-    Leitura da Base Local: Botões no menu para visualizar instantaneamente o perfil carregado (Ver Perfil) e o histórico tabular (Transações).
-
-    Formatador de Respostas: Remoção automática de Markdown complexo para garantir legibilidade perfeita no CustomTkinter.
-
-🛡️ Segurança e Privacidade
-
-    O Thomas nunca salva ou solicita dados sensíveis como senhas, números completos de cartão ou chaves PIX bancárias.
-
-    A chave de API permanece local e protegida pelo arquivo .env (certifique-se de que o .env esteja listado no seu .gitignore).
+```
